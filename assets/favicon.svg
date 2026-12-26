@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="#173b66"/>
+  <path d="M13 20h16l5 5h17v25H13z" fill="#f5c45e" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M23 33h18M23 40h18" stroke="#173b66" stroke-width="3" stroke-linecap="round"/>
+  <text x="32" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">NJA</text>
+</svg>
