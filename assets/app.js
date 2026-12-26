@@ -421,8 +421,8 @@
     const start=(state.page-1)*size,end=Math.min(start+size,rowCount),fragment=document.createDocumentFragment();
     for(let i=start;i<end;i++)fragment.append(row(groups[i],i+1));$('file-rows').replaceChildren(fragment);
     const total = state.allFolders ? files.length : files.filter(file => file.folder === state.folder).length;
-    $('view-title').textContent = folderLabel(state.folder) || 'Files';
-    $('view-description').textContent = state.folder ? 'Folder contents' : '';
+    $('view-title').textContent = state.allFolders ? 'All folders' : (folderLabel(state.folder) || 'Files');
+    $('view-description').textContent = state.allFolders ? 'Files from every folder' : (state.folder ? 'Folder contents' : '');
     $('total-pill').textContent = total + (total === 1 ? ' file' : ' files');
     $('result-summary').textContent = state.allFolders
       ? (n === total ? total + (total === 1 ? ' file across all folders' : ' files across all folders') : n + ' of ' + total + ' files match across all folders')
