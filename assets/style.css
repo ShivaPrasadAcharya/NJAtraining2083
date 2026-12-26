@@ -64,3 +64,28 @@
   .folder-bar .button{width:100%;min-width:0;padding-inline:6px;font-size:.85rem}
   #share-list{left:auto;right:0}
 }
+
+/* Show all folders checkbox */
+.all-folders-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  cursor: pointer;
+  margin-right: 2px;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.all-folders-toggle input {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: var(--blue);
+}
+@media(max-width:700px) {
+  .all-folders-toggle {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 3px 2px;
+  }
+}

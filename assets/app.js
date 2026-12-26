@@ -87,7 +87,7 @@
   }
   const populated = new Set(files.map(file => file.folder));
   const initialFolder = folders.find(folder => populated.has(folder)) || folders[0] || '';
-  const state = {folder:initialFolder, page:1, filtered:[]};
+  const state = {folder:initialFolder, allFolders:false, page:1, filtered:[]};
   const advancedIds = ['match-mode','search-field','extension','name-filter','remarks-filter','exclude-filter','has-remarks'];
   const defaults = {'match-mode':'all','search-field':'all','extension':'','name-filter':'','remarks-filter':'','exclude-filter':'','has-remarks':false};
   function icon(name) {
@@ -203,6 +203,12 @@
     resetAll();
     select.focus();
   });
+  $('show-all-folders').addEventListener('change', () => {
+    state.allFolders = $('show-all-folders').checked;
+    state.page = 1;
+    render();
+  });
+
   for (const folder of [null, ...folders]) {
     const label = folder === null ? 'Repository' : folderLabel(folder);
     const url = folder === null ? repositoryUrl : repositoryUrl + '/tree/main/' + encodedPath(folder);
@@ -236,7 +242,7 @@
     const field = $('search-field').value, ext = $('extension').value;
     const name = searchText($('name-filter').value), remarks = searchText($('remarks-filter').value), excluded = tokens($('exclude-filter').value).map(searchText).filter(Boolean);
     const result = files.filter(file => {
-      if (file.folder !== state.folder) return false;
+      if (!state.allFolders && file.folder !== state.folder) return false;
       if (ext && file.extension !== ext) return false;
       if (name && !searchText(file.name).includes(name)) return false;
       if (remarks && !searchText(file.remarks).includes(remarks)) return false;
@@ -414,11 +420,13 @@
     state.filtered=getFiltered();const n=state.filtered.length,groups=groupFiles(state.filtered, $('sort').value),rowCount=groups.length,size=Number($('page-size').value)||Math.max(rowCount,1),pages=Math.max(1,Math.ceil(rowCount/size));state.page=Math.min(state.page,pages);
     const start=(state.page-1)*size,end=Math.min(start+size,rowCount),fragment=document.createDocumentFragment();
     for(let i=start;i<end;i++)fragment.append(row(groups[i],i+1));$('file-rows').replaceChildren(fragment);
-    const total = files.filter(file => file.folder === state.folder).length;
+    const total = state.allFolders ? files.length : files.filter(file => file.folder === state.folder).length;
     $('view-title').textContent = folderLabel(state.folder) || 'Files';
     $('view-description').textContent = state.folder ? 'Folder contents' : '';
     $('total-pill').textContent = total + (total === 1 ? ' file' : ' files');
-    $('result-summary').textContent = n === total ? total + (total === 1 ? ' file in this folder' : ' files in this folder') : n + ' of ' + total + ' files match';
+    $('result-summary').textContent = state.allFolders
+      ? (n === total ? total + (total === 1 ? ' file across all folders' : ' files across all folders') : n + ' of ' + total + ' files match across all folders')
+      : (n === total ? total + (total === 1 ? ' file in this folder' : ' files in this folder') : n + ' of ' + total + ' files match');
     const count=advancedCount();$('filter-count').hidden=!count;$('filter-count').textContent=count;
     const filtered=!!($('search').value.trim()||count);$('clear-all').hidden=!filtered;
     $('empty-state').hidden=n>0;$('empty-reset').hidden=!filtered;
